@@ -29,9 +29,10 @@ class TopBrokerApi {
     private $api_available_versions = ['v5'];
 
     /**
-     * @var string API crediantials
+     * @var array API credentials
      */
-    protected $crediantials;
+    protected $credentials;
+
     /**
      * @var TopBrokerEstates $estates
      */
@@ -43,7 +44,7 @@ class TopBrokerApi {
     public $contacts;
 
     /**
-     * @var TopBrokerLocations $contacts
+     * @var TopBrokerLocations $locations
      */
     public $locations;
 
@@ -56,6 +57,16 @@ class TopBrokerApi {
      * @var TopBrokerDeals $deals
      */
     public $deals;
+
+    /**
+     * @var TopBrokerFinances $finances
+     */
+    public $finances;
+
+    /**
+     * @var TopBrokerInquiries $inquiries
+     */
+    public $inquiries;
 
      /**
      * TopBroker API constructor.
@@ -77,6 +88,7 @@ class TopBrokerApi {
         $this->inquiries = new TopBrokerInquiries($this);
         $this->users = new TopBrokerUsers($this);
         $this->deals = new TopBrokerDeals($this);
+        $this->finances = new TopBrokerFinances($this);
     }
 
     /**
